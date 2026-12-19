@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAAD Service</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #b8dfb8 0%, #e7f3e7 38%, #f8faf8 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Bar-ka cagaaran ee dusha sare */
+    .site-header {
+      width: 100%;
+      background: #1a7a42;
+      color: #ffffff;
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Meesha iPhone-ka lagu dhexdhigay */
+    .main-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    /* Qaabka iPhone */
+    .iphone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      background: #1c1c1e;
+      border-radius: 48px;
+      padding: 11px;
+      box-shadow:
+        0 0 0 2px #3a3a3c,
+        0 22px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Badhammada dhinaca iPhone-ka */
+    .iphone-frame::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 110px;
+      width: 3px;
+      height: 28px;
+      background: #3a3a3c;
+      border-radius: 2px 0 0 2px;
+      box-shadow: 0 42px 0 #3a3a3c, 0 80px 0 #3a3a3c;
+    }
+
+    .iphone-frame::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 145px;
+      width: 3px;
+      height: 54px;
+      background: #3a3a3c;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* Shaashadda gudaha iPhone */
+    .iphone-screen {
+      width: 100%;
+      background: #f4f6f5;
+      border-radius: 38px;
+      overflow: hidden;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Status bar + Dynamic Island */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px 8px;
+      background: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #111111;
+      position: relative;
+    }
+
+    .dynamic-island {
+      width: 92px;
+      height: 24px;
+      background: #000000;
+      border-radius: 999px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+    }
+
+    .camera-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #2b3a4a, #0b0d10);
+      border: 1px solid #1e242b;
+    }
+
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-right svg {
+      display: block;
+    }
+
+    /* Qaybta gudaha ee USSD */
+    .screen-body {
+      flex: 1;
+      padding: 18px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ussd-heading {
+      text-align: center;
+      color: #1a7a42;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      color: #222222;
+    }
+
+    .menu-list li {
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .menu-list li:hover {
+      background: #e1ece5;
+    }
+
+    .ussd-message {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #222222;
+      white-space: pre-line;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      border-left: 3px solid #1a7a42;
+      margin-top: 8px;
+    }
+
+    .ussd-input-wrap {
+      margin-top: 16px;
+      border-bottom: 1.8px solid #1a7a42;
+      padding-bottom: 6px;
+    }
+
+    .ussd-input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 14px;
+      color: #111111;
+      outline: none;
+    }
+
+    .ussd-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 10px;
+      border-top: 1px solid #d2d7d4;
+      padding-top: 8px;
+    }
+
+    .ussd-actions button {
+      background: transparent;
+      border: none;
+      font-size: 14px;
+      color: #222222;
+      padding: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .ussd-actions button:hover {
+      color: #1a7a42;
+    }
+
+    .ussd-actions button:first-child {
+      border-right: 1px solid #d2d7d4;
+    }
+
+    .ussd-actions button:last-child {
+      color: #1a7a42;
+    }
+
+    /* Home indicator-ka iPhone-ka */
+    .home-indicator-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 10px 0 8px;
+      cursor: pointer;
+    }
+
+    .home-indicator {
+      width: 112px;
+      height: 4px;
+      background: #1c1c1e;
+      border-radius: 999px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">-ZAAD SERVICE-</header>
+
+  <main class="main-area">
+    <div class="iphone-frame">
+      <div class="iphone-screen">
+        <!-- Status Bar & Dynamic Island -->
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="dynamic-island">
+            <span class="camera-dot"></span>
+          </div>
+          <div class="status-right" aria-label="Signal and Battery">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+              <rect x="0" y="7" width="3" height="4" rx="0.8" fill="#111111"/>
+              <rect x="4.5" y="5" width="3" height="6" rx="0.8" fill="#111111"/>
+              <rect x="9" y="2.5" width="3" height="8.5" rx="0.8" fill="#111111"/>
+              <rect x="13.5" y="0" width="3" height="11" rx="0.8" fill="#111111"/>
+            </svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+              <rect x="0.75" y="0.75" width="21" height="10.5" rx="2.75" stroke="#111111" stroke-width="1.5"/>
+              <rect x="2.5" y="2.5" width="17.5" height="7" rx="1.4" fill="#111111"/>
+              <path d="M23.5 4V8C24.3 7.6 24.7 6.9 24.7 6C24.7 5.1 24.3 4.4 23.5 4Z" fill="#111111"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Shaashadda USSD -->
+        <div class="screen-body">
+          <div>
+            <div class="ussd-heading" id="title">-ZAAD SERVICE-</div>
+            <div id="content"></div>
+          </div>
+
+          <div>
+            <div class="ussd-input-wrap">
+              <input id="replyInput" type="text" placeholder="Reply" autocomplete="off" />
+            </div>
+            <div class="ussd-actions">
+              <button id="cancelBtn" type="button">Cancel</button>
+              <button id="sendBtn" type="button">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- iPhone Home Indicator -->
+        <div class="home-indicator-wrap" id="homeBtn" title="Menu">
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "zaad_service_data";
+    const defaultData = {
+      balance: 250.0,
+      pin: "1234",
+      transactions: [
+        { text: "Initial Balance: $250.00" }
+      ]
+    };
+
+    function getData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return structuredClone(defaultData);
+        const parsed = JSON.parse(saved);
+        if (!parsed.pin) parsed.pin = "1234";
+        return parsed;
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    let data = getData();
+    let step = "menu";
+    let temp = {};
+
+    const titleEl = document.getElementById("title");
+    const contentEl = document.getElementById("content");
+    const replyInput = document.getElementById("replyInput");
+
+    const menuItems = [
+      ["1", "Show Balance"],
+      ["2", "Send Money"],
+      ["3", "Withdraw Cash"],
+      ["4", "Pay Bill"],
+      ["5", "Show Tran"],
+      ["6", "E-Voucher"],
+      ["7", "Account Management"],
+      ["8", "Somaliland Bank"],
+      ["9", "Telesom"],
+      ["00", "EXIT"]
+    ];
+
+    function renderList(items, handler) {
+      contentEl.innerHTML = `<ul class="menu-list">${
+        items.map(([key, label]) => `<li data-key="${key}">${key}. ${label}</li>`).join("")
+      }</ul>`;
+      contentEl.querySelectorAll("li").forEach(li => {
+        li.addEventListener("click", () => handler(li.dataset.key));
+      });
+    }
+
+    function render() {
+      replyInput.value = "";
+      replyInput.type = "text";
+
+      if (step === "menu") {
+        titleEl.textContent = "-ZAAD SERVICE-";
+        renderList(menuItems, handleMenu);
+        return;
+      }
+
+      if (step === "send_phone") {
+        titleEl.textContent = "-SEND MONEY-";
+        contentEl.innerHTML = `<div class="ussd-message">Geli lambarka qofka loo dirayo:</div>`;
+        return;
+      }
+
+      if (step === "send_amount") {
+        titleEl.textContent = "-SEND MONEY-";
+        contentEl.innerHTML = `<div class="ussd-message">Lambarka: ${temp.phone}\nHaraaga: $${data.balance.toFixed(2)}\n\nGeli lacagta ($):</div>`;
+        return;
+      }
+
+      if (step === "withdraw_amount") {
+        titleEl.textContent = "-WITHDRAW CASH-";
+        contentEl.innerHTML = `<div class="ussd-message">Haraaga: $${data.balance.toFixed(2)}\n\nGeli lacagta aad la baxayso ($):</div>`;
+        return;
+      }
+
+      if (step === "bill_amount") {
+        titleEl.textContent = "-PAY BILL-";
+        contentEl.innerHTML = `<div class="ussd-message">Haraaga: $${data.balance.toFixed(2)}\n\nGeli lacagta biilka ($):</div>`;
+        return;
+      }
+
+      // 6. E-Voucher
+      if (step === "evoucher_menu") {
+        titleEl.textContent = "-E-VOUCHER-";
+        renderList([
+          ["1", "Ku shubo (Self Airtime)"],
+          ["2", "U shub qof kale (Send Airtime)"],
+          ["0", "Back"]
+        ], handleEvoucherMenu);
+        return;
+      }
+
+      if (step === "evoucher_phone") {
+        titleEl.textContent = "-E-VOUCHER-";
+        contentEl.innerHTML = `<div class="ussd-message">Geli lambarka aad ku shubayso:</div>`;
+        return;
+      }
+
+      if (step === "evoucher_amount") {
+        titleEl.textContent = "-E-VOUCHER-";
+        const target = temp.phone ? `Lambarka: ${temp.phone}\n` : "Ku shubasho naftaada\n";
+        contentEl.innerHTML = `<div class="ussd-message">${target}Haraaga: $${data.balance.toFixed(2)}\n\nGeli lacagta ku-shubashada ($):</div>`;
+        return;
+      }
+
+      // 7. Account Management
+      if (step === "account_menu") {
+        titleEl.textContent = "-ACCOUNT MANAGEMENT-";
+        renderList([
+          ["1", "Bedel PIN (Change PIN)"],
+          ["2", "Eeg Xogta Akoonka"],
+          ["3", "Dib u deji (Reset Account)"],
+          ["0", "Back"]
+        ], handleAccountMenu);
+        return;
+      }
+
+      if (step === "change_pin_old") {
+        titleEl.textContent = "-BEDEL PIN-";
+        replyInput.type = "password";
+        contentEl.innerHTML = `<div class="ussd-message">Geli PIN-kii hore (Default: 1234):</div>`;
+        return;
+      }
+
+      if (step === "change_pin_new") {
+        titleEl.textContent = "-BEDEL PIN-";
+        replyInput.type = "password";
+        contentEl.innerHTML = `<div class="ussd-message">Geli PIN-ka cusub (4 lambar):</div>`;
+        return;
+      }
+
+      // 8. Somaliland Bank
+      if (step === "bank_menu") {
+        titleEl.textContent = "-SOMALILAND BANK-";
+        renderList([
+          ["1", "U dir Bank (ZAAD -> Bank)"],
+          ["2", "Kala bax Bank (Bank -> ZAAD)"],
+          ["0", "Back"]
+        ], handleBankMenu);
+        return;
+      }
+
+      if (step === "bank_to") {
+        titleEl.textContent = "-U DIR BANK-";
+        contentEl.innerHTML = `<div class="ussd-message">Haraaga ZAAD: $${data.balance.toFixed(2)}\n\nGeli lacagta aad bankiga u dirayso ($):</div>`;
+        return;
+      }
+
+      if (step === "bank_from") {
+        titleEl.textContent = "-KALA BAX BANK-";
+        contentEl.innerHTML = `<div class="ussd-message">Haraaga ZAAD: $${data.balance.toFixed(2)}\n\nGeli lacagta aad kala baxayso bankiga ($):</div>`;
+        return;
+      }
+
+      // 9. Telesom
+      if (step === "telesom_menu") {
+        titleEl.textContent = "-TELESOM-";
+        renderList([
+          ["1", "Xirmooyin Internet (Data)"],
+          ["2", "Adeegga Macaamiisha (151)"],
+          ["0", "Back"]
+        ], handleTelesomMenu);
+        return;
+      }
+
+      if (step === "telesom_data") {
+        titleEl.textContent = "-INTERNET BUNDLES-";
+        renderList([
+          ["1", "$1.00 = 1GB (24 Saac)"],
+          ["2", "$2.00 = 2.5GB (3 Maalmood)"],
+          ["3", "$5.00 = 7GB (7 Maalmood)"],
+          ["0", "Back"]
+        ], handleDataBundle);
+        return;
+      }
+
+      if (step === "message") {
+        titleEl.textContent = temp.title || "-ZAAD SERVICE-";
+        contentEl.innerHTML = `<div class="ussd-message">${temp.msg}</div>`;
+      }
+    }
+
+    function showMsg(title, msg) {
+      temp = { title, msg };
+      step = "message";
+      render();
+    }
+
+    function handleMenu(choice) {
+      const c = choice.trim();
+      if (c === "1") {
+        showMsg("-SHOW BALANCE-", `Haraagaagu waa:\n$${data.balance.toFixed(2)}\n\n0. Back`);
+      } else if (c === "2") {
+        temp = {};
+        step = "send_phone";
+        render();
+      } else if (c === "3") {
+        temp = {};
+        step = "withdraw_amount";
+        render();
+      } else if (c === "4") {
+        temp = {};
+        step = "bill_amount";
+        render();
+      } else if (c === "5") {
+        const list = data.transactions.slice(-5).reverse().map(t => `- ${t.text}`).join("\n");
+        showMsg("-SHOW TRAN-", `${list || "Xog ma jirto."}\n\n0. Back`);
+      } else if (c === "6") {
+        temp = {};
+        step = "evoucher_menu";
+        render();
+      } else if (c === "7") {
+        temp = {};
+        step = "account_menu";
+        render();
+      } else if (c === "8") {
+        temp = {};
+        step = "bank_menu";
+        render();
+      } else if (c === "9") {
+        temp = {};
+        step = "telesom_menu";
+        render();
+      } else if (c === "00" || c === "0") {
+        showMsg("-EXIT-", "Waad ku mahadsan tahay isticmaalka ZAAD.\n\nRiix Cancel ama xariiqda hoose si aad u soo noqoto.");
+      } else {
+        showMsg("-ZAAD SERVICE-", `Doorashada "${c}" ma saxna.\n\n0. Back`);
+      }
+    }
+
+    function handleEvoucherMenu(c) {
+      if (c === "1") {
+        temp = {};
+        step = "evoucher_amount";
+        render();
+      } else if (c === "2") {
+        temp = {};
+        step = "evoucher_phone";
+        render();
+      } else {
+        step = "menu";
+        render();
+      }
+    }
+
+    function handleAccountMenu(c) {
+      if (c === "1") {
+        step = "change_pin_old";
+        render();
+      } else if (c === "2") {
+        showMsg("-XOGTA AKOONKA-", `Haraaga: $${data.balance.toFixed(2)}\nWadarta Dhaqdhaqaaqa: ${data.transactions.length}\nPIN Status: Active\n\n0. Back`);
+      } else if (c === "3") {
+        data = structuredClone(defaultData);
+        saveData();
+        showMsg("-RESET-", "Akoonka dib ayaa loo dejiyay.\nHaraaga cusub: $250.00\nPIN-ku waa: 1234\n\n0. Back");
+      } else {
+        step = "menu";
+        render();
+      }
+    }
+
+    function handleBankMenu(c) {
+      if (c === "1") {
+        step = "bank_to";
+        render();
+      } else if (c === "2") {
+        step = "bank_from";
+        render();
+      } else {
+        step = "menu";
+        render();
+      }
+    }
+
+    function handleTelesomMenu(c) {
+      if (c === "1") {
+        step = "telesom_data";
+        render();
+      } else if (c === "2") {
+        showMsg("-TELESOM CARE-", "Adeegga Macaamiisha Telesom:\nWac: 151 (Bilaash)\nXarunta: Hargeisa, Somaliland\n\n0. Back");
+      } else {
+        step = "menu";
+        render();
+      }
+    }
+
+    function handleDataBundle(c) {
+      const plans = {
+        "1": { name: "1GB (24 Saac)", price: 1 },
+        "2": { name: "2.5GB (3 Maalmood)", price: 2 },
+        "3": { name: "7GB (7 Maalmood)", price: 5 }
+      };
+      if (c === "0") {
+        step = "telesom_menu";
+        render();
+        return;
+      }
+      const plan = plans[c];
+      if (!plan) return showMsg("-ERROR-", "Doorasho khaldan.");
+      if (plan.price > data.balance) return showMsg("-ERROR-", "Haraagaagu kuma filna.");
+      data.balance -= plan.price;
+      data.transactions.push({ text: `Data Bundle: ${plan.name} (-$${plan.price.toFixed(2)})` });
+      saveData();
+      showMsg("-SUCCESS-", `Waxaad ku guulaysatay iibsashada ${plan.name}.\nHaraaga cusub: $${data.balance.toFixed(2)}`);
+    }
+
+    document.getElementById("sendBtn").addEventListener("click", () => {
+      const val = replyInput.value.trim();
+
+      if (step === "menu") return val && handleMenu(val);
+      if (step === "evoucher_menu") return val && handleEvoucherMenu(val);
+      if (step === "account_menu") return val && handleAccountMenu(val);
+      if (step === "bank_menu") return val && handleBankMenu(val);
+      if (step === "telesom_menu") return val && handleTelesomMenu(val);
+      if (step === "telesom_data") return val && handleDataBundle(val);
+
+      if (step === "send_phone") {
+        if (!val) return;
+        temp.phone = val;
+        step = "send_amount";
+        render();
+        return;
+      }
+
+      if (step === "send_amount") {
+        const amt = parseFloat(val);
+        if (isNaN(amt) || amt <= 0) return showMsg("-ERROR-", "Fadlan geli lacag sax ah.");
+        if (amt > data.balance) return showMsg("-ERROR-", "Haraagaagu kuma filna.");
+        data.balance -= amt;
+        data.transactions.push({ text: `Sent $${amt.toFixed(2)} to ${temp.phone}` });
+        saveData();
+        showMsg("-SUCCESS-", `Waxaad $${amt.toFixed(2)} u dirtay ${temp.phone}.\nHaraaga cusub: $${data.balance.toFixed(2)}`);
+        return;
+      }
+
+      if (step === "withdraw_amount") {
+        const amt = parseFloat(val);
+        if (isNaN(amt) || amt <= 0) return showMsg("-ERROR-", "Fadlan geli lacag sax ah.");
+        if (amt > data.balance) return showMsg("-ERROR-", "Haraagaagu kuma filna.");
+        data.balance -= amt;
+        data.transactions.push({ text: `Withdraw $${amt.toFixed(2)}` });
+        saveData();
+        showMsg("-SUCCESS-", `Waxaad la baxday $${amt.toFixed(2)}.\nHaraaga cusub: $${data.balance.toFixed(2)}`);
+        return;
+      }
+
+      if (step === "bill_amount") {
+        const amt = parseFloat(val);
+        if (isNaN(amt) || amt <= 0) return showMsg("-ERROR-", "Fadlan geli lacag sax ah.");
+        if (amt > data.balance) return showMsg("-ERROR-", "Haraagaagu kuma filna.");
+        data.balance -= amt;
+        data.transactions.push({ text: `Bill Paid $${amt.toFixed(2)}` });
+        saveData();
+        showMsg("-SUCCESS-", `Biilka $${amt.toFixed(2)} waa la bixiyay.\nHaraaga cusub: $${data.balance.toFixed(2)}`);
+        return;
+      }
+
+      if (step === "evoucher_phone") {
+        if (!val) return;
+        temp.phone = val;
+        step = "evoucher_amount";
+        render();
+        return;
+      }
+
+      if (step === "evoucher_amount") {
+        const amt = parseFloat(val);
+        if (isNaN(amt) || amt <= 0) return showMsg("-ERROR-", "Fadlan geli lacag sax ah.");
+        if (amt > data.balance) return showMsg("-ERROR-", "Haraagaagu kuma filna.");
+        data.balance -= amt;
+        const target = temp.phone ? `to ${temp.phone}` : "(Self)";
+        data.transactions.push({ text: `E-Voucher $${amt.toFixed(2)} ${target}` });
+        saveData();
+        showMsg("-SUCCESS-", `Ku-shubashada $${amt.toFixed(2)} ${target} waa lagu guulaystay.\nHaraaga cusub: $${data.balance.toFixed(2)}`);
+        return;
+      }
+
+      if (step === "change_pin_old") {
+        if (val !== data.pin) return showMsg("-ERROR-", "PIN-kii hore ma saxna.");
+        step = "change_pin_new";
+        render();
+        return;
+      }
+
+      if (step === "change_pin_new") {
+        if (!/^\d{4}$/.test(val)) return showMsg("-ERROR-", "PIN-ku waa inuu noqdaa 4 lambar.");
+        data.pin = val;
+        saveData();
+        showMsg("-SUCCESS-", "PIN-kaagii si guul ah ayaa loo beddelay.");
+        return;
+      }
+
+      if (step === "bank_to") {
+        const amt = parseFloat(val);
+        if (isNaN(amt) || amt <= 0) return showMsg("-ERROR-", "Fadlan geli lacag sax ah.");
+        if (amt > data.balance) return showMsg("-ERROR-", "Haraagaagu kuma filna.");
+        data.balance -= amt;
+        data.transactions.push({ text: `Bank Transfer: -$${amt.toFixed(2)}` });
+        saveData();
+        showMsg("-SUCCESS-", `Waxaad $${amt.toFixed(2)} u dirtay Somaliland Bank.\nHaraaga cusub: $${data.balance.toFixed(2)}`);
+        return;
+      }
+
+      if (step === "bank_from") {
+        const amt = parseFloat(val);
+        if (isNaN(amt) || amt <= 0) return showMsg("-ERROR-", "Fadlan geli lacag sax ah.");
+        data.balance += amt;
+        data.transactions.push({ text: `From Bank: +$${amt.toFixed(2)}` });
+        saveData();
+        showMsg("-SUCCESS-", `Waxaad $${amt.toFixed(2)} kala soo baxday Somaliland Bank.\nHaraaga cusub: $${data.balance.toFixed(2)}`);
+        return;
+      }
+
+      if (step === "message") {
+        step = "menu";
+        render();
+      }
+    });
+
+    replyInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("sendBtn").click();
+    });
+
+    document.getElementById("cancelBtn").addEventListener("click", () => {
+      step = "menu";
+      render();
+    });
+
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      step = "menu";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
